@@ -1,0 +1,48 @@
+# ============================================================================
+# Development Environment Configuration
+# ============================================================================
+# Usage: robot --variable ENV:dev tests/
+
+environment: dev
+debug: true
+
+# API Configuration
+api:
+  base_url: "https://jsonplaceholder.typicode.com"
+  timeout: 30
+  retry_count: 3
+  retry_delay: 1
+  verify_ssl: true
+
+# Authentication
+auth:
+  token_url: "/auth/login"
+  api_key: "dev_api_key_placeholder"
+  token_prefix: "Bearer"
+  token_expiry_seconds: 3600
+
+# Headers
+headers:
+  Content-Type: "application/json"
+  Accept: "application/json"
+  X-Environment: "development"
+
+# Logging
+logging:
+  level: "DEBUG"
+  log_request_body: true
+  log_response_body: true
+  log_headers: true
+
+# Rate Limiting
+rate_limit:
+  requests_per_minute: 100
+  burst_limit: 20
+
+# Test Data
+test_data:
+  default_user_id: 1
+  max_posts_per_page: 100
+  total_users: 10
+  total_posts: 100
+  total_comments: 500

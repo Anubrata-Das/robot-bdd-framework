@@ -1,0 +1,59 @@
+# ============================================================================
+# Production Environment Configuration
+# ============================================================================
+# Usage: robot --variable ENV:prod tests/
+# WARNING: Production tests should be read-only (no POST/PUT/DELETE)
+
+environment: prod
+debug: false
+
+# API Configuration
+api:
+  base_url: "https://jsonplaceholder.typicode.com"
+  timeout: 15
+  retry_count: 1
+  retry_delay: 3
+  verify_ssl: true
+
+# Authentication
+auth:
+  token_url: "/auth/login"
+  api_key: "${PROD_API_KEY}"     # Must come from environment variable
+  token_prefix: "Bearer"
+  token_expiry_seconds: 900
+
+# Headers
+headers:
+  Content-Type: "application/json"
+  Accept: "application/json"
+  X-Environment: "production"
+
+# Logging
+logging:
+  level: "WARNING"
+  log_request_body: false
+  log_response_body: false
+  log_headers: false
+
+# Rate Limiting (strict in production)
+rate_limit:
+  requests_per_minute: 30
+  burst_limit: 5
+
+# Test Data
+test_data:
+  default_user_id: 1
+  max_posts_per_page: 100
+  total_users: 10
+  total_posts: 100
+  total_comments: 500
+
+# Safety Guards
+safety:
+  allow_destructive_tests: false
+  skip_tags:
+    - "destructive"
+    - "performance"
+  require_tags:
+    - "smoke"
+    - "readonly"

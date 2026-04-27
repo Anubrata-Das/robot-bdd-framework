@@ -1,0 +1,47 @@
+{
+  "valid_posts": [
+    {
+      "title": "Enterprise Test Post 1",
+      "body": "Comprehensive testing with enterprise-grade payloads",
+      "userId": 1
+    },
+    {
+      "title": "Performance Benchmark Post",
+      "body": "Used for response time measurements",
+      "userId": 2
+    },
+    {
+      "title": "Data Integrity Post",
+      "body": "Validates data consistency across operations",
+      "userId": 3
+    }
+  ],
+  "edge_case_posts": [
+    {
+      "title": "",
+      "body": "",
+      "userId": 1,
+      "description": "Empty fields"
+    },
+    {
+      "title": "A",
+      "body": "B",
+      "userId": 1,
+      "description": "Minimum length"
+    },
+    {
+      "title": "Héllo Wörld! @#$% ñ ü ß",
+      "body": "Unicode: 日本語 中文 한국어 العربية",
+      "userId": 1,
+      "description": "Unicode and special characters"
+    }
+  ],
+  "update_payloads": [
+    {
+      "id": 1,
+      "title": "Updated Enterprise Title",
+      "body": "Updated body via enterprise test framework",
+      "userId": 1
+    }
+  ]
+}

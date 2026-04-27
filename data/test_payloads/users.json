@@ -1,0 +1,43 @@
+{
+  "valid_users": [
+    {
+      "name": "Test User Alpha",
+      "username": "testalpha",
+      "email": "alpha@testdomain.com",
+      "phone": "+1-555-100-1000",
+      "website": "www.testalpha.dev",
+      "address": {
+        "street": "100 Test Ave",
+        "suite": "Suite 10",
+        "city": "TestCity",
+        "zipcode": "10001",
+        "geo": {
+          "lat": "40.7128",
+          "lng": "-74.0060"
+        }
+      },
+      "company": {
+        "name": "Alpha Corp",
+        "catchPhrase": "Innovative testing solutions",
+        "bs": "enterprise quality services"
+      }
+    }
+  ],
+  "known_users": {
+    "1": {
+      "name": "Leanne Graham",
+      "username": "Bret",
+      "email": "Sincere@april.biz"
+    },
+    "2": {
+      "name": "Ervin Howell",
+      "username": "Antonette",
+      "email": "Shanna@melissa.tv"
+    },
+    "3": {
+      "name": "Clementine Bauch",
+      "username": "Samantha",
+      "email": "Nathan@yesenia.net"
+    }
+  }
+}

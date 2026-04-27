@@ -1,0 +1,16 @@
+# ============================================================================
+# Robot Framework API Testing — Dependencies
+# ============================================================================
+
+# Core Framework
+robotframework==7.2
+robotframework-requests==0.9.7
+robotframework-jsonlibrary==0.5
+robotframework-datadriver==1.11.2
+
+# HTTP & JSON
+requests==2.32.3
+jsonschema==4.23.0
+
+# Configuration Management
+pyyaml>=6.0

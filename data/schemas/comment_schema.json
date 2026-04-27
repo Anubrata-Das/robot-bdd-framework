@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Comment",
+  "description": "JSONPlaceholder Comment resource schema",
+  "type": "object",
+  "required": ["id", "postId", "name", "email", "body"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Unique comment identifier"
+    },
+    "postId": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "ID of the post this comment belongs to"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Comment title/subject"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Commenter email address"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Comment body content"
+    }
+  },
+  "additionalProperties": false
+}

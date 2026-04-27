@@ -1,0 +1,48 @@
+# ============================================================================
+# Staging Environment Configuration
+# ============================================================================
+# Usage: robot --variable ENV:staging tests/
+
+environment: staging
+debug: false
+
+# API Configuration
+api:
+  base_url: "https://jsonplaceholder.typicode.com"
+  timeout: 20
+  retry_count: 2
+  retry_delay: 2
+  verify_ssl: true
+
+# Authentication
+auth:
+  token_url: "/auth/login"
+  api_key: "staging_api_key_placeholder"
+  token_prefix: "Bearer"
+  token_expiry_seconds: 1800
+
+# Headers
+headers:
+  Content-Type: "application/json"
+  Accept: "application/json"
+  X-Environment: "staging"
+
+# Logging
+logging:
+  level: "INFO"
+  log_request_body: true
+  log_response_body: false
+  log_headers: false
+
+# Rate Limiting
+rate_limit:
+  requests_per_minute: 60
+  burst_limit: 10
+
+# Test Data
+test_data:
+  default_user_id: 1
+  max_posts_per_page: 100
+  total_users: 10
+  total_posts: 100
+  total_comments: 500

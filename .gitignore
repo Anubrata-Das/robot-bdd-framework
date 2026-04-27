@@ -1,0 +1,62 @@
+# ============================================================================
+# Git Ignore — Robot Framework API Testing Project
+# ============================================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ---------- Virtual Environment ----------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------- Robot Framework Results ----------
+results/
+output.xml
+log.html
+report.html
+*.xml
+
+# ---------- IDE ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Environment / Secrets ----------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ---------- Coverage / Reports ----------
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# ---------- Misc ----------
+*.log
+*.tmp
+.pytest_cache/
+.mypy_cache/

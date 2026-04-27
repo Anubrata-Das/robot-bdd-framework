@@ -1,0 +1,186 @@
+# ============================================================================
+# GitHub Actions CI/CD Pipeline for Robot Framework API Tests
+# ============================================================================
+# Triggers on push to main/develop and on pull requests.
+# Runs tests against dev, staging environments in a matrix strategy.
+
+name: API Test Suite
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+      test_tags:
+        description: "Test tags to include (comma-separated)"
+        required: false
+        default: "smoke"
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  # ========================================================================
+  # Lint & Validate
+  # ========================================================================
+  validate:
+    name: Validate Test Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Dry-run all tests
+        run: robot --dryrun --outputdir results/dryrun tests/
+
+  # ========================================================================
+  # API Tests (Matrix Strategy)
+  # ========================================================================
+  api-tests:
+    name: "API Tests (${{ matrix.environment }})"
+    runs-on: ubuntu-latest
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, staging]
+    env:
+      ENV: ${{ matrix.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run smoke tests
+        run: |
+          robot \
+            --variable ENV:${{ matrix.environment }} \
+            --include smoke \
+            --outputdir results/${{ matrix.environment }}/smoke \
+            --listener listeners/custom_listener.py:report_dir=results/${{ matrix.environment }}/smoke \
+            --loglevel INFO \
+            tests/
+
+      - name: Run full regression
+        if: matrix.environment == 'dev'
+        run: |
+          robot \
+            --variable ENV:${{ matrix.environment }} \
+            --outputdir results/${{ matrix.environment }}/regression \
+            --listener listeners/custom_listener.py:report_dir=results/${{ matrix.environment }}/regression \
+            --loglevel INFO \
+            tests/
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.environment }}
+          path: results/${{ matrix.environment }}/
+          retention-days: 30
+
+  # ========================================================================
+  # BDD Tests
+  # ========================================================================
+  bdd-tests:
+    name: BDD Feature Tests
+    runs-on: ubuntu-latest
+    needs: validate
+    env:
+      ENV: dev
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run BDD tests
+        run: |
+          robot \
+            --variable ENV:dev \
+            --outputdir results/bdd \
+            --listener listeners/custom_listener.py:report_dir=results/bdd \
+            tests/bdd/
+
+      - name: Upload BDD results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bdd-test-results
+          path: results/bdd/
+          retention-days: 30
+
+  # ========================================================================
+  # Manual Environment Run
+  # ========================================================================
+  manual-run:
+    name: "Manual Run (${{ github.event.inputs.environment }})"
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    env:
+      ENV: ${{ github.event.inputs.environment }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests with selected tags
+        run: |
+          TAGS="${{ github.event.inputs.test_tags }}"
+          INCLUDE_FLAGS=""
+          IFS=',' read -ra TAG_ARRAY <<< "$TAGS"
+          for tag in "${TAG_ARRAY[@]}"; do
+            INCLUDE_FLAGS="$INCLUDE_FLAGS --include $(echo $tag | xargs)"
+          done
+          robot \
+            --variable ENV:${{ github.event.inputs.environment }} \
+            $INCLUDE_FLAGS \
+            --outputdir results/manual \
+            --listener listeners/custom_listener.py:report_dir=results/manual \
+            tests/
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manual-test-results
+          path: results/manual/
+          retention-days: 30
